@@ -27,9 +27,10 @@ bash scripts/run_all.sh
 | `outputs/aldh2_afdb_track.txt` | AFDB 自訂標註 |
 | `outputs/aldh2.tsv` | Excel 可開的表格 |
 | `outputs/aldh2_alphamissense.txt` | AlphaMissense 分數 |
-| `scripts/run_all.sh`、`scripts/make_figures.py`、`scripts/render.js` | 一鍵重現與出圖 |
+| `outputs/aldh2_contacts.txt` | E504 與 R281、R492 的距離 |
+| `scripts/run_all.sh`、`scripts/contacts.py`、`scripts/make_figures.py`、`scripts/render.js` | 一鍵重現與出圖 |
 | `figures/plddt.png`、`figures/shift.png`、`figures/AF-...-predicted_aligned_error_v6.png` | 影片用圖 |
-| `VIDEO_SCRIPT.md` | 8 分鐘影片腳本 |
+| `VIDEO_SCRIPT.md` | 影片講稿（7 分 30 秒、旁白 1,316 字，附來源與校對方法） |
 
 ## 做了什麼、怎麼做、檢查了什麼
 
@@ -39,9 +40,9 @@ bash scripts/run_all.sh
 | 2. 單一突變 | `af_confidence ALDH2 E487K` | 模型第 487 位是 M；工具找到 +17，對應 E504K（pLDDT 98.81） |
 | 3. 整批檢查 | 3 個文獻寫法的突變 | E487K 和 E479K 一致指向 +17，證據為 strong；R84G 被標為 `!?`（應為 R101G） |
 | 4. 直接查 UniProt | REST API | 導引序列 1–17；E504K 是 ALDH2\*2（rs671）；ADH1B 標準序列第 48 位是 **His** |
-| 5. 結構分析 | 純 Python 讀 PDB 計算原子距離 | E504 與 R281（成熟編號 R264）相距 2.7 Å，形成鹽橋 |
+| 5. 結構分析 | `scripts/contacts.py`（純 Python 計算原子距離） | E504 與 R281（成熟編號 R264）相距 2.7 Å；與 R492（R475）相距 18.8 Å。晶體結構研究指出 K487 無法和這兩個精胺酸形成氫鍵（Larson 2005），其中 R475 在這個單體模型中離得很遠 |
 | 6. pLDDT | 讀 PDB 的 B-factor 欄位 | 平均 95.9；只有第 1–23 位低於 70 |
-| 7. AlphaMissense | AFDB 的 CSV | E504K 0.886（可能致病）、R101G 0.987、E496K 0.543（不確定） |
+| 7. AlphaMissense | AFDB 的 CSV | 預測分數 E504K 0.886、R101G 0.987、E496K 0.543（模型預測，不是臨床結論） |
 
 ## 過程中自問的問題與解法
 
@@ -55,5 +56,5 @@ bash scripts/run_all.sh
 | ADH1B R47H 沒有任何建議 | 「編號差 1」和「參考與變異寫反」同時發生，工具目前一次只考慮其中一種 | 列為工具的已知限制；影片中當成「工具不是萬能」的教學點 |
 
 ## 結論與限制
-- AFDB 是**單體**模型。E487K 的顯性負效應發生在四聚體之間，單體模型看不到。
+- **這個**模型是單體預測，而且是野生型。ALDH2\*2 是顯性的（Crabb 1989），次單元之間的作用，在這個模型裡看不到。
 - 本研究只確認「位置」與「局部結構」。功能結論引用文獻和 AlphaMissense，不是我們自己的實驗結果。

@@ -29,6 +29,7 @@ for f in AF-P05091-F1-model_v6.pdb AF-P05091-F1-predicted_aligned_error_v6.png A
 done
 grep -E "^(E504K|E496K|R101G)," AF-P05091-F1-aa-substitutions.csv | tee "$O/aldh2_alphamissense.txt"
 cp AF-P05091-F1-predicted_aligned_error_v6.png "$ROOT/figures/"
+python3 "$ROOT/scripts/contacts.py" AF-P05091-F1-model_v6.pdb | tee "$O/aldh2_contacts.txt"
 # 4) 圖
 python3 "$ROOT/scripts/make_figures.py" "$ROOT"
 node "$ROOT/scripts/render.js" "$ROOT"
