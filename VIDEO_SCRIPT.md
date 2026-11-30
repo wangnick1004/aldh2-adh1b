@@ -60,7 +60,7 @@
 
 【畫面】`--format afdb` 的輸出貼進 AFDB 的「Add your annotation track」⚠，結構上亮起 504；接著在 PyMOL 執行 `outputs/aldh2.pml`，放大 504。
 
-【旁白】結果可以直接貼回 AFDB 官方檢視器，或用 PyMOL 作圖。在這個模型裡，504 和 281 號精胺酸相距 2.7 埃 [S8]。晶體結構研究指出，換成離胺酸後，就無法和 264、475 號精胺酸形成氫鍵，也就是模型上的 281 和 492 [S4]。但 492 在這個模型裡離得很遠 [S8]。
+【旁白】結果可以直接貼回 AFDB 官方檢視器，或用 PyMOL 作圖。在這個模型裡，504 和 281 號精胺酸相距 2.7 埃 [S8]。晶體結構研究指出，換成離胺酸後，就無法和 264、475 號精胺酸形成氫鍵，也就是模型上的 281 和 492 [S4]。但 492 在這個模型裡離得很遠 [S8]。查晶體結構就知道原因：它來自隔壁的次單元 [S11]。
 
 【畫面】字卡：「這個模型是單體預測」。
 
@@ -94,10 +94,10 @@
 | S8 | E504–R281 為 2.7 Å；E504–R492 為 18.8 Å | 本研究計算 | `python3 scripts/contacts.py downloads/AF-P05091-F1-model_v6.pdb` |
 | S9 | P00325 標準序列第 48 位為 His（ADH1B\*2），H48R 為 ADH1B\*1（rs1229984）；起始甲硫胺酸被移除 | UniProt P00325 | uniprot.org/uniprotkb/P00325 → Features |
 | S10 | AlphaMissense：E504K 0.8864 | AFDB `AF-P05091-F1-aa-substitutions.csv`；Cheng et al., Science 2023, [doi:10.1126/science.adg7492](https://doi.org/10.1126/science.adg7492) | `outputs/aldh2_alphamissense.txt` |
+| S11 | 晶體結構中 E487–R264 為同一條鏈（2.8–3.1 Å），E487–R475 來自配對的鏈（2.8–3.0 Å）；ALDH2\*2 的 Lys487 和兩者都沒有接觸 | PDB 1CW3（野生型）、1O04（C302S）、1ZUM（ALDH2\*2，Larson 2005）；本研究計算 | `python3 scripts/interface_check.py 1CW3.pdb 1O04.pdb 1ZUM.pdb`（檔案從 files.rcsb.org 下載）；結果見 `outputs/aldh2_interface.txt` |
 | F1–F3 | pLDDT 分級、CC-BY-4.0、模型 v6 | af-confidence `docs/video_handoff.md` 第四節（已查證） | 同該文件的校對方式 |
 
-**待查證（錄影前確認，未確認就不要說）：**
-- R475（模型 R492）和 E487 的接觸，是否來自**另一個次單元**？這可以解釋為什麼單體模型裡它離得很遠，但目前只是推論，講稿也沒有這樣說。可以到 RCSB PDB 查 ALDH2 的晶體結構確認，例如 1O04 是野生型、1ZUM 是 ALDH2\*2（PDB 編號也需要確認）。
+**已查證（2026-11-30）：** R475 和 E487 的接觸來自配對的次單元。兩個野生型晶體結構（1CW3、1O04）共 16 條鏈，結果全部一致，所以這是真實的跨次單元接觸，不是某一條鏈的偶然結果。AFDB 模型中 E504–R281 為 2.7 Å，和晶體中同鏈的 E487–R264（2.8–3.1 Å）吻合。
 
 ## 用詞檢查（對照 `video_handoff.md` 第七節）
 

@@ -30,6 +30,9 @@ done
 grep -E "^(E504K|E496K|R101G)," AF-P05091-F1-aa-substitutions.csv | tee "$O/aldh2_alphamissense.txt"
 cp AF-P05091-F1-predicted_aligned_error_v6.png "$ROOT/figures/"
 python3 "$ROOT/scripts/contacts.py" AF-P05091-F1-model_v6.pdb | tee "$O/aldh2_contacts.txt"
+# 晶體結構（需要能連到 files.rcsb.org）：1CW3 野生型、1O04 C302S、1ZUM ALDH2*2
+for id in 1CW3 1O04 1ZUM; do curl -sf -o "$id.pdb" "https://files.rcsb.org/download/$id.pdb"; done
+python3 "$ROOT/scripts/interface_check.py" 1CW3.pdb 1O04.pdb 1ZUM.pdb | tee "$O/aldh2_interface.txt"
 # 4) 圖
 python3 "$ROOT/scripts/make_figures.py" "$ROOT"
 node "$ROOT/scripts/render.js" "$ROOT"

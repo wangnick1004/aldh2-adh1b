@@ -28,6 +28,7 @@ bash scripts/run_all.sh
 | `outputs/aldh2.tsv` | Excel 可開的表格 |
 | `outputs/aldh2_alphamissense.txt` | AlphaMissense 分數 |
 | `outputs/aldh2_contacts.txt` | E504 與 R281、R492 的距離 |
+| `outputs/aldh2_interface.txt` | 晶體結構中 487 位的同鏈／跨鏈接觸 |
 | `scripts/run_all.sh`、`scripts/contacts.py`、`scripts/make_figures.py`、`scripts/render.js` | 一鍵重現與出圖 |
 | `figures/plddt.png`、`figures/shift.png`、`figures/AF-...-predicted_aligned_error_v6.png` | 影片用圖 |
 | `VIDEO_SCRIPT.md` | 影片講稿（7 分 30 秒、旁白 1,316 字，附來源與校對方法） |
@@ -41,6 +42,7 @@ bash scripts/run_all.sh
 | 3. 整批檢查 | 3 個文獻寫法的突變 | E487K 和 E479K 一致指向 +17，證據為 strong；R84G 被標為 `!?`（應為 R101G） |
 | 4. 直接查 UniProt | REST API | 導引序列 1–17；E504K 是 ALDH2\*2（rs671）；ADH1B 標準序列第 48 位是 **His** |
 | 5. 結構分析 | `scripts/contacts.py`（純 Python 計算原子距離） | E504 與 R281（成熟編號 R264）相距 2.7 Å；與 R492（R475）相距 18.8 Å。晶體結構研究指出 K487 無法和這兩個精胺酸形成氫鍵（Larson 2005），其中 R475 在這個單體模型中離得很遠 |
+| 8. 跨次單元查證 | `scripts/interface_check.py` 分析 PDB 1CW3、1O04、1ZUM | 野生型 16 條鏈全部顯示 R264 來自同一條鏈、R475 來自配對的鏈；ALDH2\*2 兩個接觸都消失。AFDB 模型的 2.7 Å 和晶體的 2.8–3.1 Å 吻合 |
 | 6. pLDDT | 讀 PDB 的 B-factor 欄位 | 平均 95.9；只有第 1–23 位低於 70 |
 | 7. AlphaMissense | AFDB 的 CSV | 預測分數 E504K 0.886、R101G 0.987、E496K 0.543（模型預測，不是臨床結論） |
 
