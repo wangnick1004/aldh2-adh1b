@@ -4,7 +4,10 @@
 
 ## 一鍵重現
 ```bash
-git clone <本 repo 網址>
+git clone https://github.com/wangnick1004/aldh2-adh1b
+```
+```bash
+cd aldh2-adh1b
 ```
 ```bash
 python3 -m pip install -r requirements.txt

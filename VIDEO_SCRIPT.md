@@ -109,4 +109,5 @@ python3 -m af_confidence ALDH2 -f data/aldh2_literature.txt
 - AlphaMissense：Science 2023, doi:10.1126/science.adg7492
 - AlphaFold DB 模型 AF-P05091-F1（v6）；UniProt P05091、P00325
 - af-confidence：https://github.com/wangnick1004/af-confidence
+- 本研究資料與程式：https://github.com/wangnick1004/aldh2-adh1b
 - 文獻檢索來源：PubMed
