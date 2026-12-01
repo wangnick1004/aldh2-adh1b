@@ -26,11 +26,10 @@ UniProt Consortium. (2025). UniProt: The Universal Protein Knowledgebase in 2025
 
 Varadi, M., Bertoni, D., Magana, P., Paramval, U., Pidruchna, I., Radhakrishnan, M., Tsenkov, M., Nair, S., Mirdita, M., Yeo, J., Kovalevskiy, O., Tunyasuvunakool, K., Laydon, A., Žídek, A., Tomlinson, H., Hariharan, D., Abrahamson, J., Green, T., Jumper, J., . . . Velankar, S. (2024). AlphaFold Protein Structure Database in 2024: Providing structure coverage for over 214 million protein sequences. *Nucleic Acids Research, 52*(D1), D368–D375. https://doi.org/10.1093/nar/gkad1011
 
-Wang, X.-J. (2026a). *af-confidence* (Version 0.1.0) [Computer software]. GitHub. https://github.com/wangnick1004/af-confidence
+Wang, H.-J. (2026a). *af-confidence* (Version 0.1.0) [Computer software]. GitHub. https://github.com/wangnick1004/af-confidence
 
-Wang, X.-J. (2026b). *aldh2-adh1b: ALDH2/ADH1B alcohol-flush research with AlphaFold DB* [Computer software and data set]. GitHub. https://github.com/wangnick1004/aldh2-adh1b
+Wang, H.-J. (2026b). *aldh2-adh1b: ALDH2/ADH1B alcohol-flush research with AlphaFold DB* [Computer software and data set]. GitHub. https://github.com/wangnick1004/aldh2-adh1b
 
 ## 待確認
 
-- **作者英文名：** `Wang, X.-J.` 是依「王宣捷」的拼音推定，請依你習慣的英文拼法修改（`video/src/data/references.tsx` 與本檔）。
 - **PyMOL 版本：** 若要寫出版本號，在 PyMOL 輸入 `print(cmd.get_version()[0])`，加到 `[Computer software]` 前，例如 `(Version 3.1.0)`。

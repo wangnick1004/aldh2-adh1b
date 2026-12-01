@@ -1,5 +1,6 @@
 import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ScreenShots, type Shot } from "../components/ScreenShots";
+import { Note } from "../components/Note";
 import { SentenceSubs } from "../components/SentenceSubs";
 import type { Sub } from "../data/s1_subs";
 import { C, FONT, sec } from "../theme";
@@ -135,6 +136,9 @@ export const Section4: React.FC = () => (
     </Sequence>
     <Sequence from={sec(SCREEN_TO)} durationInFrames={sec(43.4) - sec(SCREEN_TO)}><WhySeventeen /></Sequence>
     <Sequence from={sec(43.4)} durationInFrames={sec(S4_DURATION) - sec(43.4)}><NoWarning /></Sequence>
+    <Sequence from={sec(38.72)} durationInFrames={sec(4.6)}>
+      <Note pos="bottom-right" dur={4.6} lines={["其他文獻突變：E479K（ALDH2*3）", "與 R84G，也都用成熟蛋白編號"]} />
+    </Sequence>
     <Audio src={staticFile("audio/s4_edit.wav")} />
     <SentenceSubs subs={S4_SUBS} />
   </AbsoluteFill>

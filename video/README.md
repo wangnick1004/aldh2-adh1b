@@ -54,6 +54,11 @@ ffmpeg -i out/section7_refs.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -shortest
 ffmpeg -f concat -safe 0 -i out/concat.txt -c:v copy -c:a aac -b:a 192k -movflags +faststart out/full_video.mp4
 ```
 
+## 背景音樂
+`scripts/make_music.py` 用程式合成原創配樂（無版權問題，固定亂數種子，可重現）：C → G → Am → F、88 BPM，長音鋪底＋低音＋撥弦琶音＋輕鼓點；片頭與參考文獻頁只有長音。
+`scripts/mix_music.sh out/full_voice.mp4 out/full_video.mp4` 把音樂壓到 -25 LUFS，旁白出現時用 sidechain 壓縮自動壓低。實測說話時音樂比旁白低 20.6 dB，停頓時約 -30 dB；全片 -16.8 LUFS。
+（`out/full_voice.mp4` 是用上面的 concat 指令產生、只有旁白的版本。）
+
 ## 預覽與算圖
 ```bash
 npm run studio

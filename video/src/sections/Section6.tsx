@@ -1,5 +1,6 @@
 import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ScreenShots, StepCard, type Shot } from "../components/ScreenShots";
+import { Note } from "../components/Note";
 import { SentenceSubs } from "../components/SentenceSubs";
 import type { Sub } from "../data/s1_subs";
 import { C, FONT, sec } from "../theme";
@@ -146,6 +147,7 @@ function Monomer() {
         <div style={{ alignSelf: "flex-start", background: "#bfdbfe", color: "#1e3a8a", fontFamily: FONT, fontSize: 36, padding: "6px 18px", borderRadius: 6 }}>Monomer</div>
         <T size={60}>這個模型是單體預測</T>
         <T size={38} color={C.muted}>真正的 ALDH2 是四聚體；隔壁次單元的連結，這個模型看不到</T>
+        <T size={38} color={C.warn}>而且是野生型：沒有模擬突變後的形狀</T>
       </div>
     </AbsoluteFill>
   );
@@ -191,6 +193,9 @@ export const Section6: React.FC = () => (
     <Sequence from={sec(49.8)} durationInFrames={sec(58.3) - sec(49.8)}><Monomer /></Sequence>
     <Sequence from={sec(58.3)} durationInFrames={sec(S6_DURATION) - sec(58.3)}><Summary /></Sequence>
     <StepCard steps={STEPS} />
+    <Sequence from={sec(27.1)} durationInFrames={sec(9.0)}>
+      <Note pos="top-left" dur={9.0} lines={["這是 AFDB 的正常（野生型）模型：", "量到的是 E504 原本的位置；", "換成 K 之後的情形來自晶體結構"]} />
+    </Sequence>
     <Audio src={staticFile("audio/s6_edit.wav")} />
     <SentenceSubs subs={S6_SUBS} />
   </AbsoluteFill>

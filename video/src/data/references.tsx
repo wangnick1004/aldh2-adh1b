@@ -17,6 +17,6 @@ export const REFERENCES: ReactNode[] = [
   <>UniProt Consortium. (n.d.-b). <i>P05091 · ALDH2_HUMAN: Aldehyde dehydrogenase, mitochondrial</i> (Entry version 268) [Data set]. UniProtKB. Retrieved December 2, 2026, from https://www.uniprot.org/uniprotkb/P05091/entry</>,
   <>UniProt Consortium. (2025). UniProt: The Universal Protein Knowledgebase in 2025. <i>Nucleic Acids Research, 53</i>(D1), D609–D617. https://doi.org/10.1093/nar/gkae1010</>,
   <>Varadi, M., Bertoni, D., Magana, P., Paramval, U., Pidruchna, I., Radhakrishnan, M., Tsenkov, M., Nair, S., Mirdita, M., Yeo, J., Kovalevskiy, O., Tunyasuvunakool, K., Laydon, A., Žídek, A., Tomlinson, H., Hariharan, D., Abrahamson, J., Green, T., Jumper, J., . . . Velankar, S. (2024). AlphaFold Protein Structure Database in 2024: Providing structure coverage for over 214 million protein sequences. <i>Nucleic Acids Research, 52</i>(D1), D368–D375. https://doi.org/10.1093/nar/gkad1011</>,
-  <>Wang, X.-J. (2026a). <i>af-confidence</i> (Version 0.1.0) [Computer software]. GitHub. https://github.com/wangnick1004/af-confidence</>,
-  <>Wang, X.-J. (2026b). <i>aldh2-adh1b: ALDH2/ADH1B alcohol-flush research with AlphaFold DB</i> [Computer software and data set]. GitHub. https://github.com/wangnick1004/aldh2-adh1b</>,
+  <>Wang, H.-J. (2026a). <i>af-confidence</i> (Version 0.1.0) [Computer software]. GitHub. https://github.com/wangnick1004/af-confidence</>,
+  <>Wang, H.-J. (2026b). <i>aldh2-adh1b: ALDH2/ADH1B alcohol-flush research with AlphaFold DB</i> [Computer software and data set]. GitHub. https://github.com/wangnick1004/aldh2-adh1b</>,
 ];

@@ -140,6 +140,8 @@ function Site() {
       <Protein size={860} degPerSec={18} highlight={f > sec(0.6) ? 504 : undefined} />
       <div style={{ display: "flex", flexDirection: "column", gap: 26, width: 640, opacity: on }}>
         <T size={48} color={C.flush}>● 等一下要找的突變位置</T>
+        <T size={40} color={C.text}>第 504 個</T>
+        <T size={30} color={C.muted}>（文獻寫 487，為什麼差 17？下一段揭曉）</T>
         <T size={44} color={C.muted} style={{ opacity: num }}>這個位置的 pLDDT</T>
         <T size={150} color={C.plddt[0]} style={{ opacity: num, textShadow: "0 0 30px rgba(56,189,248,0.4)" }}>98.8</T>
         <T size={44} style={{ opacity: ease(f, sec(6.7), sec(7.3)) }}>→ 結構可信，可以放心討論</T>
@@ -154,7 +156,7 @@ function Missense() {
   const W = 1300;
   return (
     <AbsoluteFill style={{ background: C.bg, justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 34 }}>
-      <T size={52}>AlphaMissense 預測分數</T>
+      <T size={52}>AlphaMissense 預測分數：E504K</T>
       <div style={{ position: "relative", width: W, height: 70, borderRadius: 35,
         background: "linear-gradient(90deg, #3b82f6 0%, #a3a3a3 45%, #ef4444 100%)" }}>
         <div style={{ position: "absolute", left: v * W - 6, top: -26, width: 12, height: 122, background: "#fff", borderRadius: 6 }} />

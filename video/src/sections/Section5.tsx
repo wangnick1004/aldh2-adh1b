@@ -1,5 +1,6 @@
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { ScreenShots, StepCard, type Shot } from "../components/ScreenShots";
+import { Note } from "../components/Note";
 import { SentenceSubs } from "../components/SentenceSubs";
 import type { Sub } from "../data/s1_subs";
 import { C, FONT, sec } from "../theme";
@@ -116,6 +117,9 @@ export const Section5: React.FC = () => (
       <ScreenShots shots={TERM} k={1.5} imgH={1018} full={[0, 0, 1280, 679]} />
     </Sequence>
     <StepCard steps={STEPS} />
+    <Sequence from={sec(72.92)} durationInFrames={sec(7.0)}>
+      <Note dur={7.0} lines={["ADH1B：酒精代謝第一步的酵素", "（乙醇 → 乙醛），經典變異寫作 Arg47His"]} />
+    </Sequence>
     <Audio src={staticFile("audio/s5_edit.wav")} />
     <SentenceSubs subs={S5_SUBS} />
   </AbsoluteFill>
