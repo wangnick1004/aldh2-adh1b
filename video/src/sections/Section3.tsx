@@ -6,28 +6,28 @@ import type { Sub } from "../data/s1_subs";
 import { C, FONT, plddtColor, sec } from "../theme";
 
 // 第三段：用 ALDH2 的數字讀懂 pLDDT 與 AlphaMissense。時間 = 剪輯後旁白 public/audio/s3_edit.wav（38.17 秒）
-export const S3_DURATION = 39.0;
+export const S3_DURATION = 38.5;
 
 const S3_SUBS: Sub[] = [
   { from: 0.3, to: 1.88, text: "這些數字代表什麼？" },
   { from: 2.48, to: 7.14, text: "95.4% 的位置屬於非常高，結構大多可信；" },
   { from: 7.44, to: 13.02, text: "4.3% 非常低，全部集中在最前面 22 個胺基酸，" },
   { from: 13.72, to: 18.74, text: "涵蓋了粒線體導引序列，這段進入粒線體後就會被切除，" },
-  { from: 19.46, to: 21.34, text: "本來就沒有固定的結構。" },
-  { from: 21.86, to: 24.6, text: "等一下要找的突變位置，" },
-  { from: 25.12, to: 27.92, text: "pLDDT 高達 98.8，" },
-  { from: 28.52, to: 29.95, text: "可以放心討論。" },
-  { from: 29.95, to: 34.5, text: "AlphaMissense 給這個突變的預測分數是 0.89，" },
-  { from: 35.1, to: 37.84, text: "這是模型預測，不是臨床結論。" },
+  { from: 18.92, to: 20.8, text: "本來就沒有固定的結構。" },
+  { from: 21.32, to: 24.06, text: "等一下要找的突變位置，" },
+  { from: 24.58, to: 27.38, text: "pLDDT 高達 98.8，" },
+  { from: 27.98, to: 29.41, text: "可以放心討論。" },
+  { from: 29.41, to: 33.96, text: "AlphaMissense 給這個突變的預測分數是 0.89，" },
+  { from: 34.56, to: 37.3, text: "這是模型預測，不是臨床結論。" },
 ];
 
 const SCENES: [number, number, React.FC][] = [
   [0.0, 2.4, Chapter],
   [2.4, 7.4, Distribution],
   [7.4, 13.7, Strip],
-  [13.7, 21.8, Cleave],
-  [21.8, 31.7, Site],
-  [31.7, 39.0, Missense],
+  [13.7, 21.26, Cleave],
+  [21.26, 31.16, Site],
+  [31.16, 38.46, Missense],
 ];
 
 type Res = { n: number; plddt: number };
