@@ -2,9 +2,8 @@
 // 座標單位 = 螢幕錄影縮成 1709 px 寬時的像素（量測用的關鍵畫面尺寸）；畫面實際檔案為 1920×1146。
 import type { Sub } from "./s1_subs";
 
-export type Rect = [number, number, number, number]; // x, y, w, h
-export type Box = [number, number, number, number, string];
-export type Shot = { t: number; img?: string; video?: string; cam?: Rect; boxes?: Box[] };
+import type { Box, Rect, Shot } from "../components/ScreenShots";
+export type { Box, Rect, Shot };
 
 export const S2_DURATION = 120.0;
 export const FULL: Rect = [0, 0, 1709, 1020];
