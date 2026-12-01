@@ -5,14 +5,17 @@
 import array, json, math, subprocess, sys, wave
 
 wav, out = sys.argv[1], sys.argv[2]
-THRESH_DB, MIN_GAP, MIN_SPEECH, BIN = -40.0, 0.30, 0.15, 0.02
-PROMPT = "以下是繁體中文的科普旁白，內容提到 AlphaFold DB、ALDH2、rs671、E487K、乙醛、胺基酸。"
+MIN_GAP, MIN_SPEECH, BIN = 0.30, 0.15, 0.02
+PROMPT = "繁體中文。"  # 長提示句會讓 whisper 陷入重複（實測），短提示即可
 
 w = wave.open(wav); sr = w.getframerate(); a = array.array("h", w.readframes(w.getnframes()))
 n = int(BIN * sr)
 db = []
 for i in range(0, len(a) - n, n):
     s = a[i:i + n]; db.append(20 * math.log10(math.sqrt(sum(x * x for x in s) / n) / 32768 + 1e-9))
+# 門檻 = 背景噪音（第 10 百分位）+ 10 dB，音量標準化後也能切開句子
+THRESH_DB = sorted(db)[len(db) // 10] + 10
+print(f"threshold {THRESH_DB:.1f} dB")
 speech = [v > THRESH_DB for v in db]
 segs, start, gap = [], None, 0
 for i, sp in enumerate(speech + [False] * int(MIN_GAP / BIN + 2)):
