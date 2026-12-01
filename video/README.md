@@ -42,9 +42,13 @@ NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt npm run transcribe -- public/audio/
 **字幕用講稿的文字，不用辨識結果**：whisper 會把「乙醛」聽成「疑犬」、「臉紅」聽成「點紅」，只拿它的時間來用。
 
 ## 全片
-`Main` 組合依序播放六段（`src/Main.tsx`），全長 7 分 26 秒。也可以分段算好後用 ffmpeg 接起來（影像不重新編碼）：
+`Main` 組合依序播放六段與參考文獻頁（`src/Main.tsx`），全長 7 分 44 秒。參考文獻頁沒有旁白，分段接合前要先補一條靜音聲音軌，否則全片的聲音會比影像短：
 ```bash
-printf "file 'section%d.mp4'\n" 1 2 3 4 5 6 > out/concat.txt
+ffmpeg -i out/section7_refs.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -shortest -c:v copy -c:a aac out/section7_refs_a.mp4
+```
+也可以分段算好後用 ffmpeg 接起來（影像不重新編碼）：
+```bash
+(printf "file 'section%d.mp4'\n" 1 2 3 4 5 6; echo "file 'section7_refs_a.mp4'") > out/concat.txt
 ```
 ```bash
 ffmpeg -f concat -safe 0 -i out/concat.txt -c:v copy -c:a aac -b:a 192k -movflags +faststart out/full_video.mp4

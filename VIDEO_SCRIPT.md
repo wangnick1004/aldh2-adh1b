@@ -13,6 +13,7 @@
 | 4 | 3:47–4:41 | Q6 注意事項 | 先看錯位置：AFDB 第 487 個是 M、不是 E；493、496 也是 E，為什麼答案是 +17 → 為什麼做 af-confidence | ✅ 已錄音、已剪輯（54 秒） |
 | 5 | 4:41–6:16 | 工作流程整合（作業的實作重點） | af-confidence 下載 → 啟動 → 使用 → 解讀結果；證據強度（weak） | ✅ 已錄音、已剪輯（95 秒） |
 | 6 | 6:16–7:26 | 後續研究＋Q6 限制＋結尾 | 用 Heatmap 檔與 PDB 檔回答「為什麼一個胺基酸就能讓酵素失靈」→ 單體模型的限制 → 四步總結 | ✅ 已錄音、已剪輯（70 秒） |
+| 7 | 7:26–7:44 | 參考文獻 | APA 第 7 版，14 筆，兩頁動畫（無旁白）；文字版見 `REFERENCES.md` | ✅ 完成（18 秒） |
 
 ---
 
@@ -125,7 +126,7 @@
 
 | # | 主張 | 來源 | 怎麼校對 |
 |---|---|---|---|
-| S1 | TPMI 42,665 人中 20,534 人帶 ALDH2 rs671（約 48%） | Cancer Med 2022, [doi:10.1002/cam4.4920](https://doi.org/10.1002/cam4.4920) | 摘要 Methods 段 |
+| S1 | TPMI 42,665 人中 20,534 人帶 ALDH2 rs671（約 48%） | Chang et al., Cancer Medicine 2023（2022 年線上發表；APA 以正式刊登年份為準）, [doi:10.1002/cam4.4920](https://doi.org/10.1002/cam4.4920) | 摘要 Methods 段 |
 | S2 | 臉紅來自乙醛累積；E487K 是離胺酸取代 487 位的麩胺酸；ALDH2 是同源四聚體；ALDH2\*2 為顯性 | Crabb et al., J Clin Invest 1989, [doi:10.1172/JCI113875](https://doi.org/10.1172/JCI113875) | 摘要 |
 | S3 | 大型研究寫作 Glu504Lys；男性每週飲酒者中 rs671 GA 與食道癌風險相關（HR 3.31） | China Kadoorie Biobank, Int J Cancer 2018, [doi:10.1002/ijc.31566](https://doi.org/10.1002/ijc.31566) | 摘要 |
 | S4 | K487 無法和 R264、R475 形成穩定氫鍵；二聚體介面與輔酶結合區受影響 | Larson et al., J Biol Chem 2005, [doi:10.1074/jbc.M502345200](https://doi.org/10.1074/jbc.M502345200) | 摘要最後兩句 |
@@ -139,9 +140,10 @@
 | S12 | AFDB 模型頁內容：導覽列與搜尋列說明、Monomer、AF-P05091-F1、Version v6、基因與物種、生物功能、29 structures in PDB、平均 pLDDT 95.94 與比例 95.4%／0.2%／0.2%／4.3%、PAE 說明、Download files 選單項目 | AFDB 模型頁截圖（使用者提供，2026-12-01） | alphafold.ebi.ac.uk/entry/AF-P05091-F1 |
 | S13 | af-confidence 的需求（Python 3.9+、不需其他套件）、輸出符號（OK／XX／!?）、證據強度、`offset_swapped`（ADH1B R47H → H48R，單一突變為 weak） | af-confidence `README.md` 第 2、6、8 節 | github.com/wangnick1004/af-confidence |
 | S14 | ALDH2 第 487 位之後，第 493、496、504 位都是 E；在 ±30 的位移中，能讓 E487K 對上 E 的只有 +6、+9、+17，但只有 +17 能讓 E487K、E479K、R84G 同時對上 | 本研究計算（UniProt P05091 序列） | 用 af-confidence 的 `data/cache/uniprot_P05091.json` 序列逐一測試位移 |
+| S15 | AlphaFold DB 收錄超過 2.14 億個預測結構 | Varadi et al., Nucleic Acids Research 2024, [doi:10.1093/nar/gkad1011](https://doi.org/10.1093/nar/gkad1011) | 摘要第一句 |
 | F1–F3 | pLDDT 分級、CC-BY-4.0、模型 v6 | af-confidence `docs/video_handoff.md` 第四節（已查證） | 同該文件的校對方式 |
 
-**已查證 U1（2026-12-02）：** AFDB 首頁的螢幕錄影底部顯示「AlphaFold DB provides open access to over 2?0 million protein…」（中間數字被畫面邊緣切掉），所以至少是兩億，「收錄超過兩億個預測結構」成立。想寫出精確數字，請到首頁往下捲一點確認。
+**已查證 U1（2026-12-02）：** 同行評審來源見 S15（Varadi et al., 2024：over 214 million）。另外，AFDB 首頁的螢幕錄影底部顯示「AlphaFold DB provides open access to over 2?0 million protein…」（中間數字被畫面邊緣切掉），所以至少是兩億，「收錄超過兩億個預測結構」成立。想寫出精確數字，請到首頁往下捲一點確認。
 
 **已查證 U2（2026-12-02，使用者確認）：** 「Heatmap data」下載的就是每個位置的胺基酸替換分數 `AF-P05091-F1-aa-substitutions.csv`。
 

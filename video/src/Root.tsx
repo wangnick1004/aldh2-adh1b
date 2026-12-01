@@ -8,6 +8,7 @@ import { Section4, S4_DURATION } from "./sections/Section4";
 import { Section5, S5_DURATION } from "./sections/Section5";
 import { Section6, S6_DURATION } from "./sections/Section6";
 import { Main, MAIN_FRAMES } from "./Main";
+import { References, REF_DURATION } from "./sections/References";
 
 export const FPS = 30;
 
@@ -29,6 +30,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Section4" component={Section4} durationInFrames={Math.round(S4_DURATION * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="Section5" component={Section5} durationInFrames={Math.round(S5_DURATION * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="Section6" component={Section6} durationInFrames={Math.round(S6_DURATION * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="References" component={References} durationInFrames={Math.round(REF_DURATION * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="Main" component={Main} durationInFrames={MAIN_FRAMES} fps={FPS} width={1920} height={1080} />
   </>
 );

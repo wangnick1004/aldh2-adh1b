@@ -140,7 +140,7 @@ function Tpmi() {
         <Title size={44} color={C.muted}>台灣精準醫療計畫（TPMI）</Title>
         <Title size={120} color={C.flush}>{Math.round((20534 / 42665) * 100 * ease(f, sec(4.2), sec(7.5)))}%</Title>
         <Title size={40}>42,665 人中 20,534 人帶有<br /><span style={{ color: C.accent }}>ALDH2 rs671</span> 變異</Title>
-        <div style={{ fontFamily: FONT, fontSize: 24, color: C.muted }}>資料來源：Cancer Med 2022, doi:10.1002/cam4.4920</div>
+        <div style={{ fontFamily: FONT, fontSize: 24, color: C.muted }}>資料來源：Chang et al. (2023), Cancer Medicine, doi:10.1002/cam4.4920</div>
       </div>
     </AbsoluteFill>
   );
