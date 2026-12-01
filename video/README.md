@@ -37,6 +37,8 @@ NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt npm run transcribe -- public/audio/
 3. 套用：`python3 scripts/apply_edits.py edits/s1.json` → `public/audio/s1_edit.wav`，每個接點加 15 ms 淡入淡出
 4. 對剪好的檔案再跑一次第 1 步，確認句子順序正確
 
+**降噪**：在 `edits/<段>.json` 加上 `"denoise": {"method": "anlmdn"}`。s1 實測訊噪比 16.9 → 32.5 dB，人聲只降 1 dB；ffmpeg 的 afftdn 用預設參數幾乎無效。降噪會先於響度標準化（`"loudnorm": true`）處理。
+
 **字幕用講稿的文字，不用辨識結果**：whisper 會把「乙醛」聽成「疑犬」、「臉紅」聽成「點紅」，只拿它的時間來用。
 
 ## 預覽與算圖

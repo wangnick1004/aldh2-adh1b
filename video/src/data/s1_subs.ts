@@ -3,10 +3,10 @@ export type Sub = { from: number; to: number; text: string };
 
 export const S1_SUBS: Sub[] = [
   { from: 0.1, to: 3.52, text: "老師、同學們大家好，我是第六組的王宣捷。" },
-  { from: 4.08, to: 6.5, text: "今天要介紹的是 AlphaFold DB。" },
+  { from: 4.08, to: 6.5, text: "今天要介紹的是 AlphaFold Database。" },
   { from: 7.96, to: 10.78, text: "蛋白質的功能，取決於它的立體結構；" },
   { from: 11.14, to: 14.4, text: "但實驗解出一個結構，往往耗時又昂貴。" },
-  { from: 15.16, to: 19.92, text: "AlphaFold DB 是一個用 AI 預測蛋白質結構的免費資料庫，" },
+  { from: 15.16, to: 19.92, text: "AlphaFold Database 是一個用 AI 預測蛋白質結構的免費資料庫，" },
   { from: 20.4, to: 22.48, text: "收錄超過兩億個預測結構；" },
   { from: 23.3, to: 26.38, text: "輸入蛋白質名稱，就能看到它的蛋白質模型，" },
   { from: 26.82, to: 28.42, text: "以及每個位置的可信度。" },
