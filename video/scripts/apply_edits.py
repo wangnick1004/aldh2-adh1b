@@ -4,18 +4,27 @@
 import json, subprocess, sys
 
 e = json.load(open(sys.argv[1]))
-# 降噪（選用）：整段先處理再剪，讓降噪看到完整錄音。highpass 去掉 80 Hz 以下的低頻嗡嗡聲。
-# 實測（s1 第二次錄音）：afftdn 預設參數幾乎無效（訊噪比 16.9→17.4 dB）；
-# anlmdn（非局部均值降噪）效果最好（16.9→32.5 dB，人聲只降 1 dB），所以預設用 anlmdn。
+# 降噪（選用）：整段先處理再剪。highpass 去掉 80 Hz 以下的低頻嗡嗡聲。
+# 實測（s1 第二次錄音，「人聲高頻」= 4 kHz 以上，越低越糊）：
+#   anlmdn s=7：訊噪比 16.9→32.5 dB，但人聲高頻 -3.5 dB → 聽起來糊（已淘汰）
+#   gate_soft（預設）：輕度頻譜降噪 + 只在停頓時壓低音量，訊噪比 28.0 dB，人聲高頻 -0.5 dB
+#   gate：只在停頓時壓低，訊噪比 20.9 dB，人聲完全不動
+#   soft：只做輕度頻譜降噪，訊噪比 23.0 dB，人聲高頻 -0.6 dB
+# learn = 一段純噪音停頓的 [開始秒, 結束秒]（原始錄音時間），讓頻譜降噪先學習噪音
 pre = ""
 if e.get("denoise"):
     d = e["denoise"]
-    hp = f"highpass=f={d.get('highpass', 80)},"
-    if d.get("method", "anlmdn") == "anlmdn":
-        pre = hp + f"anlmdn=s={d.get('s', 7)}:p=0.002:r=0.006,"
-    else:  # afftdn：先從一段純噪音的停頓學習噪音頻譜（learn = [開始秒, 結束秒]，原始錄音時間）
+    m = d.get("method", "gate_soft")
+    parts_ = [f"highpass=f={d.get('highpass', 80)}"]
+    if m in ("soft", "gate_soft"):
         a0, a1 = d["learn"]
-        pre = hp + f"asendcmd=c='{a0} afftdn sn start; {a1} afftdn sn stop',afftdn=nr={d.get('nr', 20)}:nf=-40,"
+        parts_.append(f"asendcmd=c='{a0} afftdn sn start; {a1} afftdn sn stop',afftdn=nr={d.get('nr', 8 if m == 'gate_soft' else 10)}:nf=-40")
+    if m in ("gate", "gate_soft"):
+        # threshold 0.008 ≈ -42 dBFS：介於背景噪音（約 -49）與人聲（約 -32）之間；range 0.25 = 最多壓低 12 dB
+        parts_.append(f"agate=threshold={d.get('threshold', 0.008)}:ratio=3:range={d.get('range', 0.25)}:attack=5:release=200")
+    if m == "anlmdn":
+        parts_.append(f"anlmdn=s={d.get('s', 3)}:p=0.002:r=0.006")
+    pre = ",".join(parts_) + ","
 parts, labels = [f"[0:a]{pre}asplit={len(e['keep'])}" + "".join(f"[s{k}]" for k in range(len(e["keep"])))], []
 for k, (a, b, _) in enumerate(e["keep"]):
     d = b - a

@@ -2,7 +2,7 @@
   "source": "public/audio/s1.m4a",
   "output": "public/audio/s1_edit.wav",
   "loudnorm": true,
-  "note": "第二次錄音（整段重錄）。時間來自 scripts/vad_chunks.py。第一次錄音的剪輯紀錄見 edits/s1_take1.json。降噪：anlmdn（實測訊噪比 16.9→32.5 dB）",
+  "note": "第二次錄音（整段重錄）。時間來自 scripts/vad_chunks.py。第一次錄音的剪輯紀錄見 edits/s1_take1.json。降噪：gate_soft（anlmdn 太強，人聲會糊）",
   "keep": [
     [
       0.0,
@@ -33,8 +33,10 @@
     ]
   ],
   "denoise": {
-    "method": "anlmdn",
-    "s": 7,
-    "highpass": 80
+    "method": "gate_soft",
+    "learn": [
+      6.6,
+      7.8
+    ]
   }
 }
