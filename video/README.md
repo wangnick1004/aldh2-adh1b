@@ -30,6 +30,15 @@ npm run transcribe -- public/audio/s1.m4a
 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt npm run transcribe -- public/audio/s1.m4a
 ```
 
+## 剪輯旁白（唸錯、過長的停頓）
+1. 切段辨識：`python3 scripts/vad_chunks.py out/s1.16k.wav out/s1_chunks.json`
+   用音量切出有聲片段，每段分別辨識。**不要用 whisper 的逐字時間戳下刀**：實測和實際聲音差了好幾秒。
+2. 把要保留的區段寫進 `edits/s1.json`（附上剪掉的原因）
+3. 套用：`python3 scripts/apply_edits.py edits/s1.json` → `public/audio/s1_edit.wav`，每個接點加 15 ms 淡入淡出
+4. 對剪好的檔案再跑一次第 1 步，確認句子順序正確
+
+**字幕用講稿的文字，不用辨識結果**：whisper 會把「乙醛」聽成「疑犬」、「臉紅」聽成「點紅」，只拿它的時間來用。
+
 ## 預覽與算圖
 ```bash
 npm run studio

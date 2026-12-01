@@ -3,3 +3,5 @@ out/
 whisper.cpp/
 public/raw/
 *.wav
+public/audio/
+public/screen/
