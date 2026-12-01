@@ -1,0 +1,14 @@
+{
+  "source": "public/audio/s3.m4a",
+  "output": "public/audio/s3_edit.wav",
+  "loudnorm": true,
+  "denoise": {"method": "gate_soft", "learn": [28.6, 30.3]},
+  "note": "第三段旁白（原長 46.4 秒）。時間來自 scripts/vad_chunks.py＋重新辨識",
+  "keep": [
+    [0.25, 25.04, "「這些數字代表什麼？……等一下要找的突變位置，」"],
+    [30.22, 43.60, "重唸的「pLDDT 高達 98.8……不是臨床結論。」"]
+  ],
+  "removed": [
+    [25.04, 30.22, "兩次沒唸完的開頭：「p…」「pLDDT」"]
+  ]
+}

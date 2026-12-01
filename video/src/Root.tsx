@@ -3,6 +3,7 @@ import { TitleCard } from "./scenes/TitleCard";
 import { CaptionTest } from "./scenes/CaptionTest";
 import { Section1, S1_DURATION } from "./sections/Section1";
 import { Section2, S2_DURATION } from "./sections/Section2";
+import { Section3, S3_DURATION } from "./sections/Section3";
 
 export const FPS = 30;
 
@@ -20,5 +21,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CaptionTest" component={CaptionTest} durationInFrames={11 * FPS} fps={FPS} width={1920} height={1080} />
     <Composition id="Section1" component={Section1} durationInFrames={Math.round(S1_DURATION * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="Section2" component={Section2} durationInFrames={Math.round(S2_DURATION * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="Section3" component={Section3} durationInFrames={Math.round(S3_DURATION * FPS)} fps={FPS} width={1920} height={1080} />
   </>
 );
