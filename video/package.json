@@ -1,0 +1,24 @@
+{
+  "name": "aldh2-video",
+  "private": true,
+  "description": "Remotion 影片專案：為什麼台灣人一喝酒就臉紅？",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Main out/main.mp4",
+    "preview": "remotion render Main out/preview.mp4 --scale=0.5",
+    "transcribe": "NODE_USE_ENV_PROXY=1 node scripts/transcribe.mjs"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.543",
+    "@remotion/cli": "4.0.543",
+    "@remotion/install-whisper-cpp": "4.0.543",
+    "@remotion/media-utils": "4.0.543",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.543"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

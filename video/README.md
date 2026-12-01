@@ -1,0 +1,52 @@
+# 影片專案（Remotion + 本機 whisper.cpp）
+
+講稿在 `../VIDEO_SCRIPT.md`。這個資料夾負責：語音辨識 → 字幕 → 剪輯 → 算圖。
+
+## 安裝
+```bash
+cd video
+```
+```bash
+npm install
+```
+
+## 你要提供的素材
+放在 `public/` 底下，檔名照這個規則（不進 git，太大）：
+
+| 檔案 | 內容 |
+|---|---|
+| `public/audio/s1.m4a` … `s6.m4a` | 每段旁白一個檔案，開頭安靜 2 秒 |
+| `public/screen/*.mov` | 螢幕錄影（AFDB 操作、終端機、PyMOL） |
+
+## 語音辨識
+```bash
+npm run transcribe -- public/audio/s1.m4a
+```
+第一次會下載並編譯 whisper.cpp、下載 small 模型（約 488 MB）。結果存在 `public/captions/s1.json`，每個字都有時間戳。
+想要更準可以用 `WHISPER_MODEL=medium`。
+
+**雲端環境才需要：** Node 的 fetch 預設不走代理伺服器，所以要多加一個憑證設定：
+```bash
+NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt npm run transcribe -- public/audio/s1.m4a
+```
+
+## 預覽與算圖
+```bash
+npm run studio
+```
+```bash
+npm run render
+```
+**雲端環境才需要：** 指定已安裝的瀏覽器：
+```bash
+REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell npm run render
+```
+
+## 測試用的 composition
+- `Smoke`：中文標題字卡（3 秒）
+- `CaptionTest`：whisper.cpp 範例音檔＋自動字幕。需要先跑過一次 transcribe，因為音檔 `public/audio/test_jfk.wav` 是從 `whisper.cpp/samples/` 複製來的，不進 git
+
+## 已驗證（2026-12-01，雲端環境）
+- Remotion 4.0.543 用 chrome-headless-shell 算出 1920×1080 h264＋aac
+- whisper.cpp 1.5.5 編譯成功；small 模型辨識 11 秒英文範例約 8 秒完成，並產生逐字時間戳
+- 中文辨識的準確度尚未測試，要等實際錄音
