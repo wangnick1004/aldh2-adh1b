@@ -31,7 +31,7 @@ bash scripts/run_all.sh
 | `outputs/aldh2_interface.txt` | 晶體結構中 487 位的同鏈／跨鏈接觸 |
 | `scripts/run_all.sh`、`scripts/contacts.py`、`scripts/make_figures.py`、`scripts/render.js` | 一鍵重現與出圖 |
 | `figures/plddt.png`、`figures/shift.png`、`figures/AF-...-predicted_aligned_error_v6.png` | 影片用圖 |
-| `VIDEO_SCRIPT.md` | 影片講稿（7 分 30 秒、旁白 1,432 字，附來源與校對方法） |
+| `VIDEO_SCRIPT.md` | 影片講稿（7 分 30 秒、旁白 1,470 字，附來源與校對方法） |
 
 ## 做了什麼、怎麼做、檢查了什麼
 
