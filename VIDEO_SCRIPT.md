@@ -11,8 +11,8 @@
 | 2 | 1:09–3:09 | Q3 輸入、Q4 怎麼使用 | 搜尋 ALDH2 → 由上到下、由左到右介紹模型頁 → Download files | ✅ 已錄音、已剪輯（120 秒） |
 | 3 | 3:09–3:47 | Q5 輸出代表什麼 | 用 ALDH2 的數字讀懂 pLDDT 與 AlphaMissense | ✅ 已錄音、已剪輯（38.5 秒） |
 | 4 | 3:47–4:41 | Q6 注意事項 | 先看錯位置：AFDB 第 487 個是 M、不是 E；493、496 也是 E，為什麼答案是 +17 → 為什麼做 af-confidence | ✅ 已錄音、已剪輯（54 秒） |
-| 5 | 5:00–6:35 | 工作流程整合（作業的實作重點） | af-confidence 下載 → 啟動 → 使用 → 解讀結果；工具的極限 | ⏳ 待錄 |
-| 6 | 6:35–7:45 | 後續研究＋Q6 限制＋結尾 | 用 Heatmap 檔與 PDB 檔回答「為什麼一個胺基酸就能讓酵素失靈」→ 單體模型的限制 → 四步總結 | ⏳ 待錄 |
+| 5 | 4:41–6:20 | 工作流程整合（作業的實作重點） | af-confidence 下載 → 啟動 → 使用 → 解讀結果；證據強度（weak） | ⏳ 待錄 |
+| 6 | 6:20–7:40 | 後續研究＋Q6 限制＋結尾 | 用 Heatmap 檔與 PDB 檔回答「為什麼一個胺基酸就能讓酵素失靈」→ 單體模型的限制 → 四步總結 | ⏳ 待錄 |
 
 ---
 
@@ -74,9 +74,9 @@
 
 【旁白】網站不會提醒你；只要一個位置看錯，後面的結構分析就會跟著錯。所以我做了一個小工具：af-confidence。
 
-## 5. af-confidence：下載、啟動、使用、解讀（5:00–6:35）
+## 5. af-confidence：下載、啟動、使用、解讀（4:41–6:20）
 
-> 錄這段之前，先在 GitHub 合併 af-confidence 的 PR #2，觀眾下載的版本才會有 `examples/aldh2_literature.txt`。
+> 錄這段之前，先在 GitHub 合併 af-confidence 的 PR #2（觀眾下載的版本才會有 `examples/aldh2_literature.txt`），並在你的 `~/af-confidence` 執行 `git pull` 更新到最新版（含 #3 的 offset_swapped）。
 
 【畫面 5-1｜STEP 1 下載】GitHub 的 af-confidence 頁面 → 終端機輸入：
 `git clone https://github.com/wangnick1004/af-confidence` → `cd af-confidence`
@@ -97,9 +97,9 @@
 
 【畫面 5-5】終端機輸入 `python3 -m af_confidence ADH1B R47H`。
 
-【旁白】不過工具也有極限：ADH1B 的 Arg47His 同時有編號差 1 和參考胺基酸寫反兩個問題，工具目前無法自動修正 [S9]，最後仍要自己判斷。
+【旁白】最後看證據強度：ADH1B 的 Arg47His 同時有編號差 1 和參考胺基酸寫反兩個問題，工具建議 H48R，但只有一個突變，證據是 weak [S9][S13]，最後仍要自己確認。
 
-## 6. 後續研究：用下載的兩個檔案回答開頭的問題（6:35–7:45）
+## 6. 後續研究：用下載的兩個檔案回答開頭的問題（6:20–7:40）
 
 【畫面 6-1｜STEP 1 Heatmap 檔】你的錄影：用 Excel 或 Numbers 打開下載的 Heatmap 檔（`AF-P05091-F1-aa-substitutions.csv`），按 ⌘F 搜尋 `E504K`，停在那一列；再搜尋 `M487K`，停在那一列。
 
@@ -137,7 +137,7 @@
 | S10 | AlphaMissense：E504K 0.8864（LPath）；第 487 位的 M487K 0.1682（LBen）；檔案中沒有 E487K | AFDB `AF-P05091-F1-aa-substitutions.csv`；Cheng et al., Science 2023, [doi:10.1126/science.adg7492](https://doi.org/10.1126/science.adg7492) | `outputs/aldh2_alphamissense.txt` |
 | S11 | 晶體結構中 E487–R264 為同一條鏈（2.8–3.1 Å），E487–R475 來自配對的鏈（2.8–3.0 Å）；ALDH2\*2 的 Lys487 和兩者都沒有接觸 | PDB 1CW3（野生型）、1O04（C302S）、1ZUM（ALDH2\*2，Larson 2005）；本研究計算 | `python3 scripts/interface_check.py 1CW3.pdb 1O04.pdb 1ZUM.pdb`（檔案從 files.rcsb.org 下載）；結果見 `outputs/aldh2_interface.txt` |
 | S12 | AFDB 模型頁內容：導覽列與搜尋列說明、Monomer、AF-P05091-F1、Version v6、基因與物種、生物功能、29 structures in PDB、平均 pLDDT 95.94 與比例 95.4%／0.2%／0.2%／4.3%、PAE 說明、Download files 選單項目 | AFDB 模型頁截圖（使用者提供，2026-12-01） | alphafold.ebi.ac.uk/entry/AF-P05091-F1 |
-| S13 | af-confidence 的需求（Python 3.9+、不需其他套件）、輸出符號（OK／XX／!?）、`--format afdb` | af-confidence `README.md` 第 2、6、8 節 | github.com/wangnick1004/af-confidence |
+| S13 | af-confidence 的需求（Python 3.9+、不需其他套件）、輸出符號（OK／XX／!?）、證據強度、`offset_swapped`（ADH1B R47H → H48R，單一突變為 weak） | af-confidence `README.md` 第 2、6、8 節 | github.com/wangnick1004/af-confidence |
 | S14 | ALDH2 第 487 位之後，第 493、496、504 位都是 E；在 ±30 的位移中，能讓 E487K 對上 E 的只有 +6、+9、+17，但只有 +17 能讓 E487K、E479K、R84G 同時對上 | 本研究計算（UniProt P05091 序列） | 用 af-confidence 的 `data/cache/uniprot_P05091.json` 序列逐一測試位移 |
 | F1–F3 | pLDDT 分級、CC-BY-4.0、模型 v6 | af-confidence `docs/video_handoff.md` 第四節（已查證） | 同該文件的校對方式 |
 

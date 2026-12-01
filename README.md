@@ -55,7 +55,7 @@ bash scripts/run_all.sh
 | AFDB 網頁截圖顯示 Access Denied | 網站的反爬蟲機制 | 不繞過；介面畫面改由人工錄製 |
 | 沒有 PyMOL 和 matplotlib | 環境限制 | 用純 Python 產生 SVG，再用 Chromium 轉成 PNG，不需安裝任何套件 |
 | `run_all.sh` 中途停止 | 工具找到對不上的突變時 exit code = 1，這是刻意設計 | 用 `afc()` 包一層，只把 exit code 1 視為正常 |
-| ADH1B R47H 沒有任何建議 | 「編號差 1」和「參考與變異寫反」同時發生，工具目前一次只考慮其中一種 | 列為工具的已知限制；影片中當成「工具不是萬能」的教學點 |
+| ADH1B R47H 沒有任何建議 | 「編號差 1」和「參考與變異寫反」同時發生，舊版工具一次只考慮其中一種 | 已在 af-confidence 加入 `offset_swapped`（PR #3），現在會建議 H48R（單一突變為 weak）；影片改用它說明證據強度 |
 
 ## 結論與限制
 - **這個**模型是單體預測，而且是野生型。ALDH2\*2 是顯性的（Crabb 1989），次單元之間的作用，在這個模型裡看不到。
